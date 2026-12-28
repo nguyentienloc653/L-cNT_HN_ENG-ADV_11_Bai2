@@ -1,0 +1,58 @@
+﻿TAP version 13
+# Subtest: isBookingNotStarted: ngày tương lai trả true
+ok 1 - isBookingNotStarted: ngày tương lai trả true
+  ---
+  duration_ms: 1.0045
+  type: 'test'
+  ...
+# Subtest: isBookingNotStarted: ngày quá khứ trả false
+ok 2 - isBookingNotStarted: ngày quá khứ trả false
+  ---
+  duration_ms: 1.1609
+  type: 'test'
+  ...
+# Subtest: isBookingNotStarted: cùng ngày nhưng chưa tới giờ bắt đầu trả true
+ok 3 - isBookingNotStarted: cùng ngày nhưng chưa tới giờ bắt đầu trả true
+  ---
+  duration_ms: 0.1997
+  type: 'test'
+  ...
+# Subtest: isBookingNotStarted: cùng ngày và đúng giờ bắt đầu trả false
+ok 4 - isBookingNotStarted: cùng ngày và đúng giờ bắt đầu trả false
+  ---
+  duration_ms: 0.1225
+  type: 'test'
+  ...
+# Subtest: isBookingNotStarted: cùng ngày và đã qua giờ bắt đầu trả false
+ok 5 - isBookingNotStarted: cùng ngày và đã qua giờ bắt đầu trả false
+  ---
+  duration_ms: 0.1364
+  type: 'test'
+  ...
+# Subtest: isValidTimeRange: khung giờ hợp lệ HH:MM trả true
+ok 6 - isValidTimeRange: khung giờ hợp lệ HH:MM trả true
+  ---
+  duration_ms: 0.2019
+  type: 'test'
+  ...
+# Subtest: isValidTimeRange: giờ kết thúc bằng hoặc trước giờ bắt đầu trả false
+ok 7 - isValidTimeRange: giờ kết thúc bằng hoặc trước giờ bắt đầu trả false
+  ---
+  duration_ms: 0.1861
+  type: 'test'
+  ...
+# Subtest: isValidTimeRange: sai định dạng HH:MM hoặc ngoài miền giờ/phút trả false
+ok 8 - isValidTimeRange: sai định dạng HH:MM hoặc ngoài miền giờ/phút trả false
+  ---
+  duration_ms: 0.1926
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 140.1465

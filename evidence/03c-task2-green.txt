@@ -1,0 +1,40 @@
+﻿TAP version 13
+# Subtest: đổi giờ lịch không tồn tại trả 404
+ok 1 - đổi giờ lịch không tồn tại trả 404
+  ---
+  duration_ms: 218.6931
+  type: 'test'
+  ...
+# Subtest: đổi giờ với khung giờ sai trả 400 và giữ nguyên dữ liệu cũ
+ok 2 - đổi giờ với khung giờ sai trả 400 và giữ nguyên dữ liệu cũ
+  ---
+  duration_ms: 35.8919
+  type: 'test'
+  ...
+# Subtest: đổi giờ lịch đã hủy trả 409 và giữ nguyên dữ liệu
+ok 3 - đổi giờ lịch đã hủy trả 409 và giữ nguyên dữ liệu
+  ---
+  duration_ms: 18.5713
+  type: 'test'
+  ...
+# Subtest: đổi giờ lịch đã bắt đầu/đã qua trả 409 và giữ nguyên dữ liệu
+ok 4 - đổi giờ lịch đã bắt đầu/đã qua trả 409 và giữ nguyên dữ liệu
+  ---
+  duration_ms: 11.6237
+  type: 'test'
+  ...
+# Subtest: đổi giờ hợp lệ ở Task 2 tạm trả 501 và chưa sửa dữ liệu
+ok 5 - đổi giờ hợp lệ ở Task 2 tạm trả 501 và chưa sửa dữ liệu
+  ---
+  duration_ms: 11.8153
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 460.1901

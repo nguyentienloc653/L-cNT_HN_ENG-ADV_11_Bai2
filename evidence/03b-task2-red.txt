@@ -1,0 +1,108 @@
+﻿TAP version 13
+# Subtest: đổi giờ lịch không tồn tại trả 404
+ok 1 - đổi giờ lịch không tồn tại trả 404
+  ---
+  duration_ms: 215.9164
+  type: 'test'
+  ...
+# Subtest: đổi giờ với khung giờ sai trả 400 và giữ nguyên dữ liệu cũ
+not ok 2 - đổi giờ với khung giờ sai trả 400 và giữ nguyên dữ liệu cũ
+  ---
+  duration_ms: 16.3329
+  type: 'test'
+  location: 'D:\\BaiTapBenRIKKEIEDU\\AI Diven\\SS11\\ex08\\app\\tests\\reschedule.test.js:17:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Mong đợi 400 với {"startTime":"10:00","endTime":"10:00"}
+    
+    404 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/BaiTapBenRIKKEIEDU/AI%20Diven/SS11/ex08/app/tests/reschedule.test.js:32:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: đổi giờ lịch đã hủy trả 409 và giữ nguyên dữ liệu
+not ok 3 - đổi giờ lịch đã hủy trả 409 và giữ nguyên dữ liệu
+  ---
+  duration_ms: 21.9887
+  type: 'test'
+  location: 'D:\\BaiTapBenRIKKEIEDU\\AI Diven\\SS11\\ex08\\app\\tests\\reschedule.test.js:41:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/BaiTapBenRIKKEIEDU/AI%20Diven/SS11/ex08/app/tests/reschedule.test.js:50:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: đổi giờ lịch đã bắt đầu/đã qua trả 409 và giữ nguyên dữ liệu
+not ok 4 - đổi giờ lịch đã bắt đầu/đã qua trả 409 và giữ nguyên dữ liệu
+  ---
+  duration_ms: 11.9291
+  type: 'test'
+  location: 'D:\\BaiTapBenRIKKEIEDU\\AI Diven\\SS11\\ex08\\app\\tests\\reschedule.test.js:58:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/BaiTapBenRIKKEIEDU/AI%20Diven/SS11/ex08/app/tests/reschedule.test.js:66:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: đổi giờ hợp lệ ở Task 2 tạm trả 501 và chưa sửa dữ liệu
+not ok 5 - đổi giờ hợp lệ ở Task 2 tạm trả 501 và chưa sửa dữ liệu
+  ---
+  duration_ms: 11.8167
+  type: 'test'
+  location: 'D:\\BaiTapBenRIKKEIEDU\\AI Diven\\SS11\\ex08\\app\\tests\\reschedule.test.js:74:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 501
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 501
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/BaiTapBenRIKKEIEDU/AI%20Diven/SS11/ex08/app/tests/reschedule.test.js:82:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 1
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 445.9156

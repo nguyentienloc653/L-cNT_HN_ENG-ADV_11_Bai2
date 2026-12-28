@@ -1,0 +1,349 @@
+﻿== Mutation: src/date.js: endTime > startTime -> endTime >= startTime ==
+
+> test
+> node --test
+
+TAP version 13
+# Subtest: đặt được một lịch hợp lệ
+ok 1 - đặt được một lịch hợp lệ
+  ---
+  duration_ms: 222.1364
+  type: 'test'
+  ...
+# Subtest: giờ kết thúc không sau giờ bắt đầu thì bị từ chối
+not ok 2 - giờ kết thúc không sau giờ bắt đầu thì bị từ chối
+  ---
+  duration_ms: 8.5199
+  type: 'test'
+  location: 'D:\\BaiTapBenRIKKEIEDU\\AI Diven\\SS11\\ex08\\app\\tests\\booking-basics.test.js:16:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    201 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 201
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/BaiTapBenRIKKEIEDU/AI%20Diven/SS11/ex08/app/tests/booking-basics.test.js:18:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: đặt chồng giờ cùng phòng bị từ chối
+ok 3 - đặt chồng giờ cùng phòng bị từ chối
+  ---
+  duration_ms: 11.3969
+  type: 'test'
+  ...
+# Subtest: hai lịch liền kề đều được nhận
+ok 4 - hai lịch liền kề đều được nhận
+  ---
+  duration_ms: 15.2762
+  type: 'test'
+  ...
+# Subtest: chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
+ok 5 - chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
+  ---
+  duration_ms: 15.4974
+  type: 'test'
+  ...
+# Subtest: đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
+ok 6 - đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
+  ---
+  duration_ms: 8.7022
+  type: 'test'
+  ...
+# Subtest: hủy lịch chỉ đổi trạng thái, không xóa dòng
+ok 7 - hủy lịch chỉ đổi trạng thái, không xóa dòng
+  ---
+  duration_ms: 18.2099
+  type: 'test'
+  ...
+# Subtest: hủy lịch không tồn tại trả 404
+ok 8 - hủy lịch không tồn tại trả 404
+  ---
+  duration_ms: 3.0249
+  type: 'test'
+  ...
+# Subtest: hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt"
+ok 9 - hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt"
+  ---
+  duration_ms: 14.4111
+  type: 'test'
+  ...
+# Subtest: isBookingNotStarted: ngày tương lai trả true
+ok 10 - isBookingNotStarted: ngày tương lai trả true
+  ---
+  duration_ms: 1.1291
+  type: 'test'
+  ...
+# Subtest: isBookingNotStarted: ngày quá khứ trả false
+ok 11 - isBookingNotStarted: ngày quá khứ trả false
+  ---
+  duration_ms: 1.087
+  type: 'test'
+  ...
+# Subtest: isBookingNotStarted: cùng ngày nhưng chưa tới giờ bắt đầu trả true
+ok 12 - isBookingNotStarted: cùng ngày nhưng chưa tới giờ bắt đầu trả true
+  ---
+  duration_ms: 0.2004
+  type: 'test'
+  ...
+# Subtest: isBookingNotStarted: cùng ngày và đúng giờ bắt đầu trả false
+ok 13 - isBookingNotStarted: cùng ngày và đúng giờ bắt đầu trả false
+  ---
+  duration_ms: 0.1483
+  type: 'test'
+  ...
+# Subtest: isBookingNotStarted: cùng ngày và đã qua giờ bắt đầu trả false
+ok 14 - isBookingNotStarted: cùng ngày và đã qua giờ bắt đầu trả false
+  ---
+  duration_ms: 0.136
+  type: 'test'
+  ...
+# Subtest: isValidTimeRange: khung giờ hợp lệ HH:MM trả true
+ok 15 - isValidTimeRange: khung giờ hợp lệ HH:MM trả true
+  ---
+  duration_ms: 0.219
+  type: 'test'
+  ...
+# Subtest: isValidTimeRange: giờ kết thúc bằng hoặc trước giờ bắt đầu trả false
+not ok 16 - isValidTimeRange: giờ kết thúc bằng hoặc trước giờ bắt đầu trả false
+  ---
+  duration_ms: 1.0284
+  type: 'test'
+  location: 'D:\\BaiTapBenRIKKEIEDU\\AI Diven\\SS11\\ex08\\app\\tests\\date.test.js:32:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/BaiTapBenRIKKEIEDU/AI%20Diven/SS11/ex08/app/tests/date.test.js:33:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: isValidTimeRange: sai định dạng HH:MM hoặc ngoài miền giờ/phút trả false
+ok 17 - isValidTimeRange: sai định dạng HH:MM hoặc ngoài miền giờ/phút trả false
+  ---
+  duration_ms: 0.2811
+  type: 'test'
+  ...
+# Subtest: đổi giờ lịch không tồn tại trả 404
+ok 18 - đổi giờ lịch không tồn tại trả 404
+  ---
+  duration_ms: 213.9303
+  type: 'test'
+  ...
+# Subtest: đổi giờ với khung giờ sai trả 400 và giữ nguyên dữ liệu cũ
+not ok 19 - đổi giờ với khung giờ sai trả 400 và giữ nguyên dữ liệu cũ
+  ---
+  duration_ms: 17.1328
+  type: 'test'
+  location: 'D:\\BaiTapBenRIKKEIEDU\\AI Diven\\SS11\\ex08\\app\\tests\\reschedule.test.js:17:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Mong đợi 400 với {"startTime":"10:00","endTime":"10:00"}
+    
+    501 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 501
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/BaiTapBenRIKKEIEDU/AI%20Diven/SS11/ex08/app/tests/reschedule.test.js:32:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: đổi giờ lịch đã hủy trả 409 và giữ nguyên dữ liệu
+ok 20 - đổi giờ lịch đã hủy trả 409 và giữ nguyên dữ liệu
+  ---
+  duration_ms: 25.822
+  type: 'test'
+  ...
+# Subtest: đổi giờ lịch đã bắt đầu/đã qua trả 409 và giữ nguyên dữ liệu
+ok 21 - đổi giờ lịch đã bắt đầu/đã qua trả 409 và giữ nguyên dữ liệu
+  ---
+  duration_ms: 15.1413
+  type: 'test'
+  ...
+# Subtest: đổi giờ hợp lệ ở Task 2 tạm trả 501 và chưa sửa dữ liệu
+ok 22 - đổi giờ hợp lệ ở Task 2 tạm trả 501 và chưa sửa dữ liệu
+  ---
+  duration_ms: 12.5915
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 19
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 523.6009
+
+== After revert ==
+
+> test
+> node --test
+
+TAP version 13
+# Subtest: đặt được một lịch hợp lệ
+ok 1 - đặt được một lịch hợp lệ
+  ---
+  duration_ms: 230.6908
+  type: 'test'
+  ...
+# Subtest: giờ kết thúc không sau giờ bắt đầu thì bị từ chối
+ok 2 - giờ kết thúc không sau giờ bắt đầu thì bị từ chối
+  ---
+  duration_ms: 5.0889
+  type: 'test'
+  ...
+# Subtest: đặt chồng giờ cùng phòng bị từ chối
+ok 3 - đặt chồng giờ cùng phòng bị từ chối
+  ---
+  duration_ms: 10.229
+  type: 'test'
+  ...
+# Subtest: hai lịch liền kề đều được nhận
+ok 4 - hai lịch liền kề đều được nhận
+  ---
+  duration_ms: 16.2324
+  type: 'test'
+  ...
+# Subtest: chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
+ok 5 - chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
+  ---
+  duration_ms: 15.7503
+  type: 'test'
+  ...
+# Subtest: đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
+ok 6 - đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
+  ---
+  duration_ms: 7.834
+  type: 'test'
+  ...
+# Subtest: hủy lịch chỉ đổi trạng thái, không xóa dòng
+ok 7 - hủy lịch chỉ đổi trạng thái, không xóa dòng
+  ---
+  duration_ms: 17.0444
+  type: 'test'
+  ...
+# Subtest: hủy lịch không tồn tại trả 404
+ok 8 - hủy lịch không tồn tại trả 404
+  ---
+  duration_ms: 2.5636
+  type: 'test'
+  ...
+# Subtest: hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt"
+ok 9 - hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt"
+  ---
+  duration_ms: 14.406
+  type: 'test'
+  ...
+# Subtest: isBookingNotStarted: ngày tương lai trả true
+ok 10 - isBookingNotStarted: ngày tương lai trả true
+  ---
+  duration_ms: 1.0484
+  type: 'test'
+  ...
+# Subtest: isBookingNotStarted: ngày quá khứ trả false
+ok 11 - isBookingNotStarted: ngày quá khứ trả false
+  ---
+  duration_ms: 1.0815
+  type: 'test'
+  ...
+# Subtest: isBookingNotStarted: cùng ngày nhưng chưa tới giờ bắt đầu trả true
+ok 12 - isBookingNotStarted: cùng ngày nhưng chưa tới giờ bắt đầu trả true
+  ---
+  duration_ms: 0.216
+  type: 'test'
+  ...
+# Subtest: isBookingNotStarted: cùng ngày và đúng giờ bắt đầu trả false
+ok 13 - isBookingNotStarted: cùng ngày và đúng giờ bắt đầu trả false
+  ---
+  duration_ms: 0.1308
+  type: 'test'
+  ...
+# Subtest: isBookingNotStarted: cùng ngày và đã qua giờ bắt đầu trả false
+ok 14 - isBookingNotStarted: cùng ngày và đã qua giờ bắt đầu trả false
+  ---
+  duration_ms: 0.1478
+  type: 'test'
+  ...
+# Subtest: isValidTimeRange: khung giờ hợp lệ HH:MM trả true
+ok 15 - isValidTimeRange: khung giờ hợp lệ HH:MM trả true
+  ---
+  duration_ms: 0.2273
+  type: 'test'
+  ...
+# Subtest: isValidTimeRange: giờ kết thúc bằng hoặc trước giờ bắt đầu trả false
+ok 16 - isValidTimeRange: giờ kết thúc bằng hoặc trước giờ bắt đầu trả false
+  ---
+  duration_ms: 0.1929
+  type: 'test'
+  ...
+# Subtest: isValidTimeRange: sai định dạng HH:MM hoặc ngoài miền giờ/phút trả false
+ok 17 - isValidTimeRange: sai định dạng HH:MM hoặc ngoài miền giờ/phút trả false
+  ---
+  duration_ms: 0.1996
+  type: 'test'
+  ...
+# Subtest: đổi giờ lịch không tồn tại trả 404
+ok 18 - đổi giờ lịch không tồn tại trả 404
+  ---
+  duration_ms: 208.6826
+  type: 'test'
+  ...
+# Subtest: đổi giờ với khung giờ sai trả 400 và giữ nguyên dữ liệu cũ
+ok 19 - đổi giờ với khung giờ sai trả 400 và giữ nguyên dữ liệu cũ
+  ---
+  duration_ms: 37.6314
+  type: 'test'
+  ...
+# Subtest: đổi giờ lịch đã hủy trả 409 và giữ nguyên dữ liệu
+ok 20 - đổi giờ lịch đã hủy trả 409 và giữ nguyên dữ liệu
+  ---
+  duration_ms: 21.5952
+  type: 'test'
+  ...
+# Subtest: đổi giờ lịch đã bắt đầu/đã qua trả 409 và giữ nguyên dữ liệu
+ok 21 - đổi giờ lịch đã bắt đầu/đã qua trả 409 và giữ nguyên dữ liệu
+  ---
+  duration_ms: 11.6173
+  type: 'test'
+  ...
+# Subtest: đổi giờ hợp lệ ở Task 2 tạm trả 501 và chưa sửa dữ liệu
+ok 22 - đổi giờ hợp lệ ở Task 2 tạm trả 501 và chưa sửa dữ liệu
+  ---
+  duration_ms: 12.4554
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 610.6786

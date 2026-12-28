@@ -1,0 +1,6 @@
+﻿POST /api/bookings => 201 {"ok":true}
+Booking id = 4 | giờ ban đầu = 09:00-10:00 | status = booked
+PATCH /api/bookings/4/reschedule {"startTime":"11:00","endTime":"12:00"}
+HTTP Status: 501
+Body: {"error":"Chức năng kiểm trùng và lưu giờ mới chưa triển khai (Task 3)"}
+Sau khi gọi API đổi giờ: 09:00-10:00 | status = booked
